@@ -1,4 +1,4 @@
-<a href="https://enderlit.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.b4d5d658a12c4994566887cd31529cb879300868cf1f06784583019f34668831.svg"><source media="(prefers-color-scheme: light)" srcset="assets/header-light.9157a2ad82382c608738b69c1fb4ec6ad4e246b53295dbe66d3667d4564e14b0.svg"><img src="assets/header-dark.b4d5d658a12c4994566887cd31529cb879300868cf1f06784583019f34668831.svg" width="100%" alt="enderlit: ports, recompilers and desktop tools that make things run where they shouldn't"></picture>
+<a href="https://enderlit.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.c569009f654f4bba82a2b80f0e305623a9a5fb6b0c30b6c0df205db02ec1820b.svg"><source media="(prefers-color-scheme: light)" srcset="assets/header-light.ede7cdaeee510fb3bb1bacd7f456f8a605e8cc7f6b6cbd2376ebbc4d42f75fb7.svg"><img src="assets/header-dark.c569009f654f4bba82a2b80f0e305623a9a5fb6b0c30b6c0df205db02ec1820b.svg" width="100%" alt="enderlit: ports, recompilers and desktop tools that make things run where they shouldn't"></picture>
 </a>
 
 <p align="center">
@@ -9,9 +9,9 @@ I like making software run where it was never meant to: a PSP game on a New 3DS,
 
 ## Featured
 
-<a href="https://github.com/endercodezz/P3P3DS"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-p3p3ds-dark.4238ab9ace75c22340d4f323faf46a5fca26920caee1240e1ab821a507edf395.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-p3p3ds-light.d60283dd6bda8f0ef82048d6d1047916a70b760feb534bd76d4a62b365a3e10a.svg"><img src="assets/card-p3p3ds-dark.4238ab9ace75c22340d4f323faf46a5fca26920caee1240e1ab821a507edf395.svg" width="100%" alt="P3P3DS: Persona 3 Portable on the New Nintendo 3DS through static recompilation"></picture></a>
+<a href="https://github.com/endercodezz/P3P3DS"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-p3p3ds-dark.96e8c9facd123470c82f8209fea91408f895159469032af5ad8877219e6f2fbe.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-p3p3ds-light.60e740ee2501c4cbcff65d6d2e4a1c2129c3b9bbb0c13f09dfbc986a67f3b7ea.svg"><img src="assets/card-p3p3ds-dark.96e8c9facd123470c82f8209fea91408f895159469032af5ad8877219e6f2fbe.svg" width="100%" alt="P3P3DS: Persona 3 Portable on the New Nintendo 3DS through static recompilation"></picture></a>
 
-<a href="https://github.com/endercodezz/BYDLO"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-bydlo-dark.e8835d99023bfbc7dd269160fd8b9eeab0bc28e53594de1081cb1b3050c74c4b.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-bydlo-light.a14899f9de1bc151b6510e5ff386aff190fdff37b6785cd5a7541bb2c62afa47.svg"><img src="assets/card-bydlo-dark.e8835d99023bfbc7dd269160fd8b9eeab0bc28e53594de1081cb1b3050c74c4b.svg" width="100%" alt="BYDLO: one GUI launcher for VPN and proxy engines"></picture></a>
+<a href="https://github.com/endercodezz/BYDLO"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-bydlo-dark.f899f09ea85cdd990fd28c089c8f094a38d2a4e15e4f8b748105bb7ff1591933.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-bydlo-light.2100b3c023d022dedaaf51799a9c78a8a3208decee089569a89b55d721f79bec.svg"><img src="assets/card-bydlo-dark.f899f09ea85cdd990fd28c089c8f094a38d2a4e15e4f8b748105bb7ff1591933.svg" width="100%" alt="BYDLO: one GUI launcher for VPN and proxy engines"></picture></a>
 
 ## Also shipping
 
@@ -25,7 +25,7 @@ I like making software run where it was never meant to: a PSP game on a New 3DS,
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.49e44cb19769ac1a77fa5144bace202d381ebeb35bdf65b6bca94447aae00d91.svg"><source media="(prefers-color-scheme: light)" srcset="assets/activity-light.1733eea1b15b624a2058b4a43c942838959121ed5de52709af37fc06852267fd.svg"><img src="assets/activity-dark.49e44cb19769ac1a77fa5144bace202d381ebeb35bdf65b6bca94447aae00d91.svg" width="100%" alt="Daily development activity from the available providers"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/shipping-dark.55e3ad70a24304cb84d39f73f106a90b57a55a393adba3b94049c5af0e23483c.svg"><source media="(prefers-color-scheme: light)" srcset="assets/shipping-light.4a886ef3f4c3b334835af70479e057fc99d8c68e63a09e3dbb77ced36c7d66a3.svg"><img src="assets/shipping-dark.55e3ad70a24304cb84d39f73f106a90b57a55a393adba3b94049c5af0e23483c.svg" width="100%" alt="Releases over time, one lane per project"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/shipping-dark.0f8e84d40185142cd1145a7dc394f79755bda8ba546b231460bd2422bd956265.svg"><source media="(prefers-color-scheme: light)" srcset="assets/shipping-light.10ae29ba7a1e1f2a02897413f5e0ee05fe57bb145fe77125f01e2decc03d5e6d.svg"><img src="assets/shipping-dark.0f8e84d40185142cd1145a7dc394f79755bda8ba546b231460bd2422bd956265.svg" width="100%" alt="Releases over time, one lane per project"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.022c56d293d9ccea1e457ec8270d2a7f0ce375cb9d1953b8413e3548647cffda.svg"><source media="(prefers-color-scheme: light)" srcset="assets/languages-light.dbaf0635f678d81e27f7f588de8b3495ee02fba130c4ee4e25a3a506e30af37c.svg"><img src="assets/languages-dark.022c56d293d9ccea1e457ec8270d2a7f0ce375cb9d1953b8413e3548647cffda.svg" width="100%" alt="Languages by share of bytes"></picture>
 
@@ -42,7 +42,7 @@ I like making software run where it was never meant to: a PSP game on a New 3DS,
 | Unique commits | 1,173 · GitHub + Gitea |
 | GitHub public activity | 208 pull requests · 292 issues |
 | Daily development activity | busiest day 2026-11-03: 208 events · 59% in the last 30 days |
-| Releases | 44 published since Aug 2026 · 1,815 asset downloads |
+| Releases | 44 published since Aug 2026 · 1,821 asset downloads |
 | Commit rhythm | busiest hour Wed 01:00 UTC · 17% between 00:00 and 06:00 UTC · 32% on weekends |
 | Languages | C++ 41.3% · C# 32.3% · Python 13.6% · C 4.8% · TypeScript 3.0% · HTML 1.0% · JavaScript 0.9% · PowerShell 0.7% · Zig 0.4% · Rust 0.2% · Other 1.8% |
 
@@ -60,5 +60,5 @@ I like making software run where it was never meant to: a PSP game on a New 3DS,
 <sub>Every chart on this page is redrawn every 3 hours (00:00, 03:00 … 21:00 UTC) by <a href=".github/workflows/refresh.yml">a workflow in this repo</a> from the GitHub and Gitea APIs. No time trackers and no third-party stat services. Private repositories count toward the totals and are never named.</sub>
 
 <!-- refresh:start -->
-<sub>Last updated: November 29, 2026 at 23:57 UTC</sub>
+<sub>Last updated: November 30, 2026 at 07:35 UTC</sub>
 <!-- refresh:end -->
