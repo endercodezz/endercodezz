@@ -23,13 +23,13 @@ I like making software run where it was never meant to: a PSP game on a New 3DS,
 
 ## By the numbers
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.c4883240dcae42bda66a5f627c9b63cf5779456713ca5c52ee4df623471136fb.svg"><source media="(prefers-color-scheme: light)" srcset="assets/activity-light.8f16a4a68a31548c216e2209760af5b21320ceea98bf682cd46460de6bfc2447.svg"><img src="assets/activity-dark.c4883240dcae42bda66a5f627c9b63cf5779456713ca5c52ee4df623471136fb.svg" width="100%" alt="Daily development activity from the available providers"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.0b173ea36b0c4bf7262400f6c24f367764f44a8399b9fd62a6e09944f6b90e2a.svg"><source media="(prefers-color-scheme: light)" srcset="assets/activity-light.62efe068f79bd5342045903781b7b17289ec8a8a6cf96b7ef6eb292cfda9d9b2.svg"><img src="assets/activity-dark.0b173ea36b0c4bf7262400f6c24f367764f44a8399b9fd62a6e09944f6b90e2a.svg" width="100%" alt="Daily development activity from the available providers"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/shipping-dark.055847eaa2afb0b408061b1fd3e0f60d92cd80526c8049742274ccd24f5b2491.svg"><source media="(prefers-color-scheme: light)" srcset="assets/shipping-light.45bb4ecb6a8cbb1d63798e3f8589d93fac7a3f9658c51fdadd18ceed295b55e4.svg"><img src="assets/shipping-dark.055847eaa2afb0b408061b1fd3e0f60d92cd80526c8049742274ccd24f5b2491.svg" width="100%" alt="Releases over time, one lane per project"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/shipping-dark.d3266d71441cb65b588a61825faea0c3d50a287650c28fcf0bbe65ea7a5e1e21.svg"><source media="(prefers-color-scheme: light)" srcset="assets/shipping-light.65204ea52887024dd07977ad20ff925c2e63e44eaa2368ef42a8ee2f00297ea6.svg"><img src="assets/shipping-dark.d3266d71441cb65b588a61825faea0c3d50a287650c28fcf0bbe65ea7a5e1e21.svg" width="100%" alt="Releases over time, one lane per project"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.022c56d293d9ccea1e457ec8270d2a7f0ce375cb9d1953b8413e3548647cffda.svg"><source media="(prefers-color-scheme: light)" srcset="assets/languages-light.dbaf0635f678d81e27f7f588de8b3495ee02fba130c4ee4e25a3a506e30af37c.svg"><img src="assets/languages-dark.022c56d293d9ccea1e457ec8270d2a7f0ce375cb9d1953b8413e3548647cffda.svg" width="100%" alt="Languages by share of bytes"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.bf0b122f3cb3ddf099fffb847b805f45a26fb75642a17b97536ed3bba98b2cd2.svg"><source media="(prefers-color-scheme: light)" srcset="assets/languages-light.c92aca7a5d0d5b08f6a2267cac8f64d01c68e4845175d8078f5120a3cac853dd.svg"><img src="assets/languages-dark.bf0b122f3cb3ddf099fffb847b805f45a26fb75642a17b97536ed3bba98b2cd2.svg" width="100%" alt="Languages by share of bytes"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/rhythm-dark.ca687667b746a406b17ae62fc7a74a048ccf42d172fbcd9243ad93257694b021.svg"><source media="(prefers-color-scheme: light)" srcset="assets/rhythm-light.c36f88863a7cd9d654717d0155312e926beb365f40d804d1dd41157559237830.svg"><img src="assets/rhythm-dark.ca687667b746a406b17ae62fc7a74a048ccf42d172fbcd9243ad93257694b021.svg" width="100%" alt="Commit punchcard by weekday and hour"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/rhythm-dark.09bbbd3811ff9031d002f0591d431261726c62be5e2d9238ed98e1165bdb363c.svg"><source media="(prefers-color-scheme: light)" srcset="assets/rhythm-light.0f6e869a0cc438d1b947ae21b4eea330d17b817abbba46f039da574cf310ca4c.svg"><img src="assets/rhythm-dark.09bbbd3811ff9031d002f0591d431261726c62be5e2d9238ed98e1165bdb363c.svg" width="100%" alt="Commit punchcard by weekday and hour"></picture>
 
 <!-- numbers:start -->
 <details>
@@ -37,14 +37,14 @@ I like making software run where it was never meant to: a PSP game on a New 3DS,
 
 | | |
 |---|---|
-| Development activity | 1,714 events on 81 active days · GitHub + Gitea |
+| Development activity | 1,715 events on 82 active days · GitHub + Gitea |
 | GitHub calendar | 1,408 GitHub contributions (incl. 311 private, counted anonymously) on 68 GitHub-active days |
-| Unique commits | 1,173 · GitHub + Gitea |
+| Unique commits | 1,174 · GitHub + Gitea |
 | GitHub public activity | 208 pull requests · 292 issues |
 | Daily development activity | busiest day 2026-11-03: 208 events · 51% in the last 30 days |
 | Releases | 44 published since Aug 2026 · 1,875 asset downloads |
 | Commit rhythm | busiest hour Wed 01:00 UTC · 17% between 00:00 and 06:00 UTC · 32% on weekends |
-| Languages | C++ 41.3% · C# 32.3% · Python 13.6% · C 4.8% · TypeScript 3.0% · HTML 1.0% · JavaScript 0.9% · PowerShell 0.7% · Zig 0.4% · Rust 0.2% · Other 1.8% |
+| Languages | C++ 41.0% · C# 32.1% · Python 13.8% · C 4.8% · TypeScript 3.0% · HTML 1.1% · JavaScript 1.0% · PowerShell 0.6% · Zig 0.4% · Rust 0.2% · Other 1.9% |
 
 <sub>Sources: GitHub + Gitea. Heatmap events are GitHub contributions plus additional personal Gitea commits, deduplicated by SHA after mirror exclusion. GitHub's original contribution calendar is reported separately.</sub>
 </details>
@@ -60,5 +60,5 @@ I like making software run where it was never meant to: a PSP game on a New 3DS,
 <sub>Every chart on this page is redrawn every 3 hours (00:00, 03:00 … 21:00 UTC) by <a href=".github/workflows/refresh.yml">a workflow in this repo</a> from the GitHub and Gitea APIs. No time trackers and no third-party stat services. Private repositories count toward the totals and are never named.</sub>
 
 <!-- refresh:start -->
-<sub>Last updated: December 2, 2026 at 15:07 UTC</sub>
+<sub>Last updated: December 2, 2026 at 15:30 UTC</sub>
 <!-- refresh:end -->
