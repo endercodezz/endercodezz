@@ -1,4 +1,4 @@
-<a href="https://enderlit.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.a88e5261deef096c3b069a4906f94338652136459493c2119b0c5bc16d9a161b.svg"><source media="(prefers-color-scheme: light)" srcset="assets/header-light.96216ec8cabd2addfdd1ad9f7248d4875d0984a0585a78225e4b0d2523ef6d25.svg"><img src="assets/header-dark.a88e5261deef096c3b069a4906f94338652136459493c2119b0c5bc16d9a161b.svg" width="100%" alt="enderlit: ports, recompilers and desktop tools that make things run where they shouldn't"></picture>
+<a href="https://enderlit.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.cacec0b775467d55117d3d42fb058110b280aefb55dc85696d7e97f126d7a98c.svg"><source media="(prefers-color-scheme: light)" srcset="assets/header-light.b9306d37636f7b2d1fb4ce7850141950f113c494723550522e1e5d6aa6ec816e.svg"><img src="assets/header-dark.cacec0b775467d55117d3d42fb058110b280aefb55dc85696d7e97f126d7a98c.svg" width="100%" alt="enderlit: ports, recompilers and desktop tools that make things run where they shouldn't"></picture>
 </a>
 
 <p align="center">
@@ -9,9 +9,9 @@ I like making software run where it was never meant to: a PSP game on a New 3DS,
 
 ## Featured
 
-<a href="https://github.com/endercodezz/P3P3DS"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-p3p3ds-dark.d631f671cbcf47f23bb9fdfe20703f511863a26381ca180abf7c0a0fdb807397.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-p3p3ds-light.1f5f2a48190d882236880f678376993e7162bcd1e36a3fca8a2757989df6b578.svg"><img src="assets/card-p3p3ds-dark.d631f671cbcf47f23bb9fdfe20703f511863a26381ca180abf7c0a0fdb807397.svg" width="100%" alt="P3P3DS: Persona 3 Portable on the New Nintendo 3DS through static recompilation"></picture></a>
+<a href="https://github.com/endercodezz/P3P3DS"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-p3p3ds-dark.9fec1d6bd62ad2c4365cf5766152b33dee4766360368b4b4ef5e8dd21882037d.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-p3p3ds-light.00c3438e9aa7e6deed572d583165109a1be324cf4848522833f6b402a3f5a751.svg"><img src="assets/card-p3p3ds-dark.9fec1d6bd62ad2c4365cf5766152b33dee4766360368b4b4ef5e8dd21882037d.svg" width="100%" alt="P3P3DS: Persona 3 Portable on the New Nintendo 3DS through static recompilation"></picture></a>
 
-<a href="https://github.com/endercodezz/BYDLO"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-bydlo-dark.01b97097f1432e2bf9c090c14976cfd55d131fe556aa4cdaf14d09daf840f00d.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-bydlo-light.19d739ba4b752a9c0619ed49974bfe868a9ba4b6e970b5be8a060f572df9c6c6.svg"><img src="assets/card-bydlo-dark.01b97097f1432e2bf9c090c14976cfd55d131fe556aa4cdaf14d09daf840f00d.svg" width="100%" alt="BYDLO: one GUI launcher for VPN and proxy engines"></picture></a>
+<a href="https://github.com/endercodezz/BYDLO"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-bydlo-dark.8e4ca60ddc91bb8d26cc5eac9449a31aab36599e1dc8c75e0109696dd68d5c9f.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-bydlo-light.5ae88205736348ad1f91fe533cf0df0aea3d1ebc4f5e81b80c6a09299c127356.svg"><img src="assets/card-bydlo-dark.8e4ca60ddc91bb8d26cc5eac9449a31aab36599e1dc8c75e0109696dd68d5c9f.svg" width="100%" alt="BYDLO: one GUI launcher for VPN and proxy engines"></picture></a>
 
 ## Also shipping
 
@@ -23,13 +23,13 @@ I like making software run where it was never meant to: a PSP game on a New 3DS,
 
 ## By the numbers
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.421e8324306567f45e6e12d4347c77aa42db6109e752e2322cfd15e5593e20de.svg"><source media="(prefers-color-scheme: light)" srcset="assets/activity-light.94ce3a1278b13a00d5143893f5b5f29a4d1aa44e7c08f9d18d0dbc2e84d28540.svg"><img src="assets/activity-dark.421e8324306567f45e6e12d4347c77aa42db6109e752e2322cfd15e5593e20de.svg" width="100%" alt="Daily development activity from the available providers"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.b2d301c613e132169f5e4d8a631fee682991864f1870b0e75eecca1e9df448bd.svg"><source media="(prefers-color-scheme: light)" srcset="assets/activity-light.48ba3d6b2334299812724febe1f3f85850cc412d6307fa0f8525917c638cad9e.svg"><img src="assets/activity-dark.b2d301c613e132169f5e4d8a631fee682991864f1870b0e75eecca1e9df448bd.svg" width="100%" alt="Daily development activity from the available providers"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/shipping-dark.4d2c9ee26aab380ec2e286c3b076b16307c7d1f2b9f7c836e0a9956450aba9d0.svg"><source media="(prefers-color-scheme: light)" srcset="assets/shipping-light.5b7abe43df9a6eef13cfcc3ca7467c8ec0e458659452dc58c80801ef24f380c0.svg"><img src="assets/shipping-dark.4d2c9ee26aab380ec2e286c3b076b16307c7d1f2b9f7c836e0a9956450aba9d0.svg" width="100%" alt="Releases over time, one lane per project"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/shipping-dark.3d3c6930ae599fa039b2051edf5824e499cb2e380c58bba123844b0a62450cba.svg"><source media="(prefers-color-scheme: light)" srcset="assets/shipping-light.a4f3830e27389f338ecd0e2d2c725dbf3caf7df00fe6833c16217f0dbb5d5974.svg"><img src="assets/shipping-dark.3d3c6930ae599fa039b2051edf5824e499cb2e380c58bba123844b0a62450cba.svg" width="100%" alt="Releases over time, one lane per project"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.3effb59a5712ce7562dc8c42e5a1b6fb6c60c216389b2276d0d37b2177a5cd1f.svg"><source media="(prefers-color-scheme: light)" srcset="assets/languages-light.00e4973af5f003f807c58096911c1e5f6893bd3d1a4c25e54154349aeac75a55.svg"><img src="assets/languages-dark.3effb59a5712ce7562dc8c42e5a1b6fb6c60c216389b2276d0d37b2177a5cd1f.svg" width="100%" alt="Languages by share of bytes"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.c9e0bd4ed372cf4f5d318d2102075f0ccea609eb0d9042b9f988d979a6e59469.svg"><source media="(prefers-color-scheme: light)" srcset="assets/languages-light.09bb73f3d7acb6ad56a4147212cf5bd394d5869479cc86f7b0049b4985702bec.svg"><img src="assets/languages-dark.c9e0bd4ed372cf4f5d318d2102075f0ccea609eb0d9042b9f988d979a6e59469.svg" width="100%" alt="Languages by share of bytes"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/rhythm-dark.fb6fd93f0f58a5840870c120ddabe6e42bdec27e4435c0a63f24bf7aa792b985.svg"><source media="(prefers-color-scheme: light)" srcset="assets/rhythm-light.2f5f9b4e70de2ba33ba3feede41094017eda3fdcbbf8c6e831171922ef53f9ae.svg"><img src="assets/rhythm-dark.fb6fd93f0f58a5840870c120ddabe6e42bdec27e4435c0a63f24bf7aa792b985.svg" width="100%" alt="Commit punchcard by weekday and hour"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/rhythm-dark.8958d2337759e45480e507e3847b2cb6fde45bd58dd467237fb3da409d4734d2.svg"><source media="(prefers-color-scheme: light)" srcset="assets/rhythm-light.5e7b9c01a6a4e79cd8191e9349c21e3d0d3ff2348d6238348e922c1a5a8d220b.svg"><img src="assets/rhythm-dark.8958d2337759e45480e507e3847b2cb6fde45bd58dd467237fb3da409d4734d2.svg" width="100%" alt="Commit punchcard by weekday and hour"></picture>
 
 <!-- numbers:start -->
 <details>
@@ -37,14 +37,14 @@ I like making software run where it was never meant to: a PSP game on a New 3DS,
 
 | | |
 |---|---|
-| Development activity | 2,032 events on 90 active days · GitHub + Gitea |
-| GitHub calendar | 1,723 GitHub contributions (incl. 320 private, counted anonymously) on 77 GitHub-active days |
-| Unique commits | 1,291 · GitHub + Gitea |
-| GitHub public activity | 293 pull requests · 406 issues |
+| Development activity | 2,061 events on 91 active days · GitHub + Gitea |
+| GitHub calendar | 1,752 GitHub contributions (incl. 320 private, counted anonymously) on 78 GitHub-active days |
+| Unique commits | 1,315 · GitHub + Gitea |
+| GitHub public activity | 297 pull requests · 407 issues |
 | Daily development activity | busiest day 2026-11-03: 208 events · 25% in the last 30 days |
-| Releases | 47 published since Aug 2026 · 2,518 asset downloads |
-| Commit rhythm | busiest hour Wed 01:00 UTC · 15% between 00:00 and 06:00 UTC · 34% on weekends |
-| Languages | C++ 37.2% · C# 33.7% · Python 15.4% · C 4.9% · TypeScript 3.1% · JavaScript 1.2% · HTML 1.2% · Rust 0.7% · Other 2.6% |
+| Releases | 47 published since Aug 2026 · 2,564 asset downloads |
+| Commit rhythm | busiest hour Wed 01:00 UTC · 15% between 00:00 and 06:00 UTC · 35% on weekends |
+| Languages | C++ 42.7% · C# 23.4% · Python 17.7% · C 5.6% · TypeScript 3.6% · Rust 1.9% · JavaScript 1.4% · HTML 1.4% · Other 2.4% |
 
 <sub>Sources: GitHub + Gitea. Heatmap events are GitHub contributions plus additional personal Gitea commits, deduplicated by SHA after mirror exclusion. GitHub's original contribution calendar is reported separately.</sub>
 </details>
@@ -60,5 +60,5 @@ I like making software run where it was never meant to: a PSP game on a New 3DS,
 <sub>Every chart on this page is redrawn every 3 hours (00:00, 03:00 … 21:00 UTC) by <a href=".github/workflows/refresh.yml">a workflow in this repo</a> from the GitHub and Gitea APIs. No time trackers and no third-party stat services. Private repositories count toward the totals and are never named.</sub>
 
 <!-- refresh:start -->
-<sub>Last updated: December 13, 2026 at 21:15 UTC</sub>
+<sub>Last updated: December 14, 2026 at 13:33 UTC</sub>
 <!-- refresh:end -->
