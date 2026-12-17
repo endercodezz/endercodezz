@@ -9,9 +9,9 @@ I like making software run where it was never meant to: a PSP game on a New 3DS,
 
 ## Featured
 
-<a href="https://github.com/endercodezz/P3P3DS"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-p3p3ds-dark.3afebf52c65c2fb700c40c605c1e6fa3e22a6649a7c00c903e28920300bfc78a.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-p3p3ds-light.095886f7fd155802c7fe3583af97d5b428c483a2836cceb6788efb455cfc6010.svg"><img src="assets/card-p3p3ds-dark.3afebf52c65c2fb700c40c605c1e6fa3e22a6649a7c00c903e28920300bfc78a.svg" width="100%" alt="P3P3DS: Persona 3 Portable on the New Nintendo 3DS through static recompilation"></picture></a>
+<a href="https://github.com/endercodezz/P3P3DS"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-p3p3ds-dark.05790f606f762280bf82d0a027c42eca97e103e1924136550eb1301bb5d3ee42.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-p3p3ds-light.4ac6a1effa9fe8321156276d72452663f5d4ca0c0074c1b070fe43b373a0bb26.svg"><img src="assets/card-p3p3ds-dark.05790f606f762280bf82d0a027c42eca97e103e1924136550eb1301bb5d3ee42.svg" width="100%" alt="P3P3DS: Persona 3 Portable on the New Nintendo 3DS through static recompilation"></picture></a>
 
-<a href="https://github.com/endercodezz/BYDLO"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-bydlo-dark.2d67c7ce023fe908b8511a3267ad652a0c1f1dad8d7c1842a87b9b0bc7fdf1d5.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-bydlo-light.6533f4f91f9f1cc1b2581eb35ceae2ed1c1dc3cda73faaef6287ae3a43a5764e.svg"><img src="assets/card-bydlo-dark.2d67c7ce023fe908b8511a3267ad652a0c1f1dad8d7c1842a87b9b0bc7fdf1d5.svg" width="100%" alt="BYDLO: one GUI launcher for VPN and proxy engines"></picture></a>
+<a href="https://github.com/endercodezz/BYDLO"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-bydlo-dark.95a5612cd0f57ad339a6e81a62590e989692f70ca3d4657e3b2b9da5788335d8.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-bydlo-light.fe3e32c4a3dd07bf323455028cb33ff67afe14e17c4373a1d0c86dff50eaad58.svg"><img src="assets/card-bydlo-dark.95a5612cd0f57ad339a6e81a62590e989692f70ca3d4657e3b2b9da5788335d8.svg" width="100%" alt="BYDLO: one GUI launcher for VPN and proxy engines"></picture></a>
 
 ## Also shipping
 
@@ -25,7 +25,7 @@ I like making software run where it was never meant to: a PSP game on a New 3DS,
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.4d488a0f5840deecb621e4fd12f06e10ad280187deee4c28648ec9a479b5c413.svg"><source media="(prefers-color-scheme: light)" srcset="assets/activity-light.4492556184c8a9c65670353abbaf516e380ad76cf603e9f4f087704b59d0cc39.svg"><img src="assets/activity-dark.4d488a0f5840deecb621e4fd12f06e10ad280187deee4c28648ec9a479b5c413.svg" width="100%" alt="Daily development activity from the available providers"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/shipping-dark.50b1489d83ea8aa83059035cfb6a1048c84d089a352957f8b08b45e487d50606.svg"><source media="(prefers-color-scheme: light)" srcset="assets/shipping-light.b55332ab2ff272f55f7f1ec7bc5adb5c795cf290ba214b0cc256810caeea1207.svg"><img src="assets/shipping-dark.50b1489d83ea8aa83059035cfb6a1048c84d089a352957f8b08b45e487d50606.svg" width="100%" alt="Releases over time, one lane per project"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/shipping-dark.7cec68e238df9178688ae9dff14b69fa8cddf2c0dbe0c18cc9068982e96aaa95.svg"><source media="(prefers-color-scheme: light)" srcset="assets/shipping-light.ec3c98169819e7a00565a598c8413ff3417f42f1f282c333b668db1ea369f25c.svg"><img src="assets/shipping-dark.7cec68e238df9178688ae9dff14b69fa8cddf2c0dbe0c18cc9068982e96aaa95.svg" width="100%" alt="Releases over time, one lane per project"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.690d07f0d9abdcd3d6a78ee267773e7c970a6daa65865f7772eb64135810c9e3.svg"><source media="(prefers-color-scheme: light)" srcset="assets/languages-light.c1bcadc7871ed5b7b387e9da4a3bcf003642f87b59ebdcb04b3982deafcabef2.svg"><img src="assets/languages-dark.690d07f0d9abdcd3d6a78ee267773e7c970a6daa65865f7772eb64135810c9e3.svg" width="100%" alt="Languages by share of bytes"></picture>
 
@@ -42,7 +42,7 @@ I like making software run where it was never meant to: a PSP game on a New 3DS,
 | Unique commits | 1,463 · GitHub + Gitea |
 | GitHub public activity | 330 pull requests · 448 issues |
 | Daily development activity | busiest day 2026-11-03: 208 events · 27% in the last 30 days |
-| Releases | 47 published since Aug 2026 · 2,713 asset downloads |
+| Releases | 47 published since Aug 2026 · 2,732 asset downloads |
 | Commit rhythm | busiest hour Mon 16:00 UTC · 16% between 00:00 and 06:00 UTC · 32% on weekends |
 | Languages | C++ 41.0% · C# 22.4% · Python 17.1% · Rust 5.6% · C 5.4% · TypeScript 3.4% · JavaScript 1.3% · HTML 1.3% · Other 2.5% |
 
@@ -60,5 +60,5 @@ I like making software run where it was never meant to: a PSP game on a New 3DS,
 <sub>Every chart on this page is redrawn every 3 hours (00:00, 03:00 … 21:00 UTC) by <a href=".github/workflows/refresh.yml">a workflow in this repo</a> from the GitHub and Gitea APIs. No time trackers and no third-party stat services. Private repositories count toward the totals and are never named.</sub>
 
 <!-- refresh:start -->
-<sub>Last updated: December 17, 2026 at 12:50 UTC</sub>
+<sub>Last updated: December 17, 2026 at 19:45 UTC</sub>
 <!-- refresh:end -->
