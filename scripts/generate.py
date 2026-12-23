@@ -62,7 +62,7 @@ THEMES = {
         "blue": "#58a6ff", "green": "#3fb950", "green_em": "#238636",
         "track": "#21262d",
         "heat": ["#21262d", "#0e4429", "#006d32", "#26a641", "#39d353"],
-        "projects": ["#58a6ff", "#d29922", "#bc8cff", "#3fb950", "#f778ba", "#f0883e"],
+        "projects": ["#58a6ff", "#d29922", "#bc8cff", "#3fb950", "#f778ba", "#f0883e", "#39c5cf"],
         "private": "#6e7681", "other": "#6e7681",
     },
     "light": {
@@ -71,7 +71,7 @@ THEMES = {
         "blue": "#0969da", "green": "#1a7f37", "green_em": "#1f883d",
         "track": "#e6eaef",
         "heat": ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
-        "projects": ["#0969da", "#9a6700", "#8250df", "#1a7f37", "#bf3989", "#bc4c00"],
+        "projects": ["#0969da", "#9a6700", "#8250df", "#1a7f37", "#bf3989", "#bc4c00", "#1b7c83"],
         "private": "#8c959f", "other": "#8c959f",
     },
 }
@@ -690,7 +690,7 @@ def panel_header(data) -> str:
     parts = [box(W, h),
              text(28, 66, "enderlit", "f t", 34, 600, extra=' letter-spacing="-.5"'),
              text(28, 96, "endercodezz", "f mu", 20, 300),
-             text(28, 140, "Ports, recompilers and desktop tools", "f t", 16, 500),
+             text(28, 140, "Ports, recompilers, desktop and self-hosted tools", "f t", 16, 500),
              text(28, 163, "that make things run where they shouldn’t.", "f mu", 16)]
     # status-like line, the way GitHub shows a profile status
     parts += [f'<circle cx="34" cy="186" r="4" fill="{T["green"]}"/>',
@@ -711,7 +711,7 @@ def panel_header(data) -> str:
         parts.append(text(bx + 38, y + 23, display_name(r["repo"])[:18], "f bl", 13.5, 600))
         parts.append(text(bx + 200, y + 23, r["tag"][:14], "mono mu", 12.5))
         parts.append(text(bx + bw - 16, y + 23, ago(r["at"]), "f mu", 12, anchor="end"))
-    return svg(W, h, "\n".join(parts), "enderlit (endercodezz): ports, recompilers and desktop tools")
+    return svg(W, h, "\n".join(parts), "enderlit (endercodezz): ports, recompilers, desktop and self-hosted tools")
 
 
 def development_activity(data):

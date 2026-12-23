@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="176" viewBox="0 0 410 176" role="img" aria-label="GLaGOL: An open voice assistant for Windows that speaks Russian. Simple requests run locally, the rest goes to any model you connect.">
+<title>GLaGOL: An open voice assistant for Windows that speaks Russian. Simple requests run locally, the rest goes to any model you connect.</title>
+<style>.f{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}.t{fill:#e6edf3}.mu{fill:#8b949e}.su{fill:#6e7681}.bl{fill:#58a6ff}.gr{fill:#3fb950}.num{font-variant-numeric:tabular-nums}</style>
+<rect x=".5" y=".5" width="409" height="175" rx="6" fill="#161b22" stroke="#30363d"/>
+<g fill="none" stroke="#8b949e" stroke-width="1.3" stroke-linejoin="round"><path d="M22 33V22.5a1.5 1.5 0 0 1 1.5-1.5H33v10H23.5a1.5 1.5 0 0 0-1.5 1.5a1.5 1.5 0 0 0 1.5 1.5H26"/><path d="M28 32.5v3l1.3-1 1.3 1v-3"/></g>
+<text x="42.0" y="33.0" class="f bl" font-size="15.5" font-weight="600">GLaGOL</text>
+<rect x="341.1" y="18.0" width="48.9" height="20" rx="10" fill="none" stroke="#8b949e"/>
+<text x="365.6" y="32.0" class="f" font-size="12" font-weight="500" text-anchor="middle" fill="#8b949e">Public</text>
+<text x="20.0" y="64.0" class="f mu" font-size="13.5">An open voice assistant for Windows that speaks Russian.</text>
+<text x="20.0" y="84.0" class="f mu" font-size="13.5">Simple requests run locally, the rest goes to any model you</text>
+<text x="20.0" y="104.0" class="f mu" font-size="13.5">connect.</text>
+<circle cx="26" cy="151.5" r="6" fill="#dea584"/>
+<text x="38.0" y="156.0" class="f mu" font-size="13">Rust</text>
+<polygon points="88.22,143.50 86.24,148.27 81.09,148.68 85.01,152.04 83.81,157.07 88.22,154.38 92.63,157.07 91.43,152.04 95.35,148.68 90.20,148.27" fill="none" stroke="#8b949e" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="101.2" y="156.0" class="f mu num" font-size="13">3</text>
+</svg>

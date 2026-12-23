@@ -7,18 +7,18 @@
       "tagline": "Persona 3 Portable, running natively on the New Nintendo 3DS.",
       "facts": [
         "The whole PSP executable is statically recompiled into 237 C++ units",
-        "Playable early: 28–30 fps in the field, 16–25 fps in battle, saves work",
-        "Known issues are tracked in the open. No game data ships in the repo"
+        "30 fps with sound in the field and the first battle on a real New 3DS; saves work",
+        "The builder makes it from your own copy of the game. No game data ships in the repo"
       ]
     },
     {
       "repo": "BYDLO",
-      "kicker": "C# · Avalonia · Windows / Linux / macOS",
+      "kicker": "Rust · Slint · Windows / Linux / macOS",
       "tagline": "One app, every protocol. A GUI launcher for VPN and proxy engines.",
       "facts": [
         "Drives sing-box, Xray, WireGuard, AmneziaWG and OpenVPN from one UI",
         "Imports links, subscriptions, .conf / .ovpn files and QR codes",
-        "Built-in Zapret and tg-ws-proxy, encrypted secrets, TUN mode"
+        "0.4 is the stable line; 0.9 is a ground-up rewrite in Rust with Android on board"
       ]
     }
   ],
@@ -38,6 +38,17 @@
       "repo": "3Dropia",
       "kicker": "Python · Windows",
       "desc": "Drag files in, press send: a tiny frontend for FBI Remote Install that pushes .cia / .3dsx to a 3DS over LAN."
+    },
+    {
+      "repo": "camarades",
+      "name": "Camarades",
+      "kicker": "Go · Svelte · PostgreSQL",
+      "desc": "A self-hosted AI gateway for small teams: one personal key opens GPT, Claude, Gemini and DeepSeek, with daily limits and spare keys."
+    },
+    {
+      "repo": "GLaGOL",
+      "kicker": "Rust · Windows",
+      "desc": "An open voice assistant for Windows that speaks Russian. Simple requests run locally, the rest goes to any model you connect."
     }
   ],
   "_language_highlight": "Languages that always get their own row in the language chart, with their real share of bytes, when they exist in the data. Never adds a language that is not there.",

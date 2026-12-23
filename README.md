@@ -1,11 +1,11 @@
-<a href="https://enderlit.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.39bab0012c186f6bbb974e250f5fdf265ab38b4d7beb980157bf371ab0a5024b.svg"><source media="(prefers-color-scheme: light)" srcset="assets/header-light.c439f19149d0f67f7e1cb5630dfe6be8802e43d90d33c00e340156c8bd23731f.svg"><img src="assets/header-dark.39bab0012c186f6bbb974e250f5fdf265ab38b4d7beb980157bf371ab0a5024b.svg" width="100%" alt="enderlit: ports, recompilers and desktop tools that make things run where they shouldn't"></picture>
+<a href="https://enderlit.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.39bab0012c186f6bbb974e250f5fdf265ab38b4d7beb980157bf371ab0a5024b.svg"><source media="(prefers-color-scheme: light)" srcset="assets/header-light.c439f19149d0f67f7e1cb5630dfe6be8802e43d90d33c00e340156c8bd23731f.svg"><img src="assets/header-dark.39bab0012c186f6bbb974e250f5fdf265ab38b4d7beb980157bf371ab0a5024b.svg" width="100%" alt="enderlit: ports, recompilers, desktop and self-hosted tools that make things run where they shouldn't"></picture>
 </a>
 
 <p align="center">
   <a href="https://enderlit.com"><b>enderlit.com</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://t.me/enderlit"><b>Telegram</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/endercodezz?tab=repositories"><b>All repositories</b></a>
 </p>
 
-I like making software run where it was never meant to: a PSP game on a New 3DS, eleven VPN and proxy protocols behind one button, an anime library that keeps working offline. Most of my code is written together with AI agents. Every release lists its known issues, measured numbers and what is still broken.
+I like making software run where it was never meant to: a PSP game on a New 3DS, eleven VPN and proxy protocols behind one button, a whole team's AI models behind one key, a voice assistant that handles simple requests without a model. Most of my code is written together with AI agents. Every release lists its known issues, measured numbers and what is still broken.
 
 ## Featured
 
@@ -16,6 +16,8 @@ I like making software run where it was never meant to: a PSP game on a New 3DS,
 ## Also shipping
 
 <p>
+  <a href="https://github.com/endercodezz/camarades"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-camarades-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-camarades-light.svg"><img src="assets/card-camarades-dark.svg" width="49%" alt="Camarades: a self-hosted AI gateway for small teams"></picture></a>
+  <a href="https://github.com/endercodezz/GLaGOL"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-glagol-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-glagol-light.svg"><img src="assets/card-glagol-dark.svg" width="49%" alt="GLaGOL: an open voice assistant for Windows"></picture></a>
   <a href="https://github.com/endercodezz/AnimeBox"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-animebox-dark.7fbd126307d6bbdabf3065119815a11e8356bfbd86ba7a1a4457afbcf9be3c48.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-animebox-light.e331e296eb1082ae4006ebca44aec3347f6d5004ac5698beb23357af0decd146.svg"><img src="assets/card-animebox-dark.7fbd126307d6bbdabf3065119815a11e8356bfbd86ba7a1a4457afbcf9be3c48.svg" width="49%" alt="AnimeBox: a local anime library"></picture></a>
   <a href="https://github.com/endercodezz/enderlitplayer"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-enderlitplayer-dark.d68c132e90df99b3130d309f050323119a8a76d4bf47f15ae956f38425162f52.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-enderlitplayer-light.17dcd4e7832cf034aec1ca32e92df0662b9d62366cbb8e6e05a0b6c8564c784d.svg"><img src="assets/card-enderlitplayer-dark.d68c132e90df99b3130d309f050323119a8a76d4bf47f15ae956f38425162f52.svg" width="49%" alt="Enderlit Player: a desktop music player"></picture></a>
   <a href="https://github.com/endercodezz/3Dropia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-3dropia-dark.fc89f0a852819709bc46cfe10155a8c0e240add782e60b645c82e1de8f20fd5c.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-3dropia-light.3e00823ef8b3a9250eb79dc9029d3e0f93ac71f6eac9800ef2bd64546e48b190.svg"><img src="assets/card-3dropia-dark.fc89f0a852819709bc46cfe10155a8c0e240add782e60b645c82e1de8f20fd5c.svg" width="49%" alt="3Dropia: send files to a 3DS over LAN"></picture></a>
@@ -52,9 +54,9 @@ I like making software run where it was never meant to: a PSP game on a New 3DS,
 
 ## Toolbox
 
-**Languages:** C++ · C# · Python · TypeScript · C · Rust · Zig<br>
-**Frameworks:** .NET / Avalonia · Qt · FastAPI · React + Vite<br>
-**Builds:** CMake · devkitARM · GitHub Actions CI and releases<br>
+**Languages:** C++ · Rust · Go · C# · Python · TypeScript · C · Zig<br>
+**Frameworks:** Slint · .NET / Avalonia · Qt · FastAPI · React + Vite · Svelte<br>
+**Builds:** CMake · Cargo · Docker · devkitARM · GitHub Actions CI and releases<br>
 **Targets:** Windows · Linux · macOS · New Nintendo 3DS
 
 <sub>Every chart on this page is redrawn every 3 hours (00:00, 03:00 … 21:00 UTC) by <a href=".github/workflows/refresh.yml">a workflow in this repo</a> from the GitHub and Gitea APIs. No time trackers and no third-party stat services. Private repositories count toward the totals and are never named.</sub>
