@@ -11,9 +11,9 @@
 <circle cx="31" cy="97.5" r="2.5" fill="#6e7681"/>
 <text x="44.0" y="102.0" class="f mu" font-size="14">The whole PSP executable is statically recompiled into 237 C++ units</text>
 <circle cx="31" cy="123.5" r="2.5" fill="#6e7681"/>
-<text x="44.0" y="128.0" class="f mu" font-size="14">Playable early: 28–30 fps in the field, 16–25 fps in battle, saves work</text>
+<text x="44.0" y="128.0" class="f mu" font-size="14">30 fps with sound in the field and the first battle on a real New 3DS; saves work</text>
 <circle cx="31" cy="149.5" r="2.5" fill="#6e7681"/>
-<text x="44.0" y="154.0" class="f mu" font-size="14">Known issues are tracked in the open. No game data ships in the repo</text>
+<text x="44.0" y="154.0" class="f mu" font-size="14">The builder makes it from your own copy of the game. No game data ships in the repo</text>
 <line x1="1" y1="169.5" x2="839" y2="169.5" stroke="#30363d"/>
 <circle cx="30" cy="196.5" r="6" fill="#f34b7d"/>
 <text x="42.0" y="201.0" class="f mu" font-size="13">C++</text>
@@ -23,7 +23,7 @@
 <text x="153.7" y="201.0" class="f mu num" font-size="13">7</text>
 <text x="179.8" y="201.0" class="f mu num" font-size="13">298 mine / 429 total</text>
 <text x="319.7" y="201.0" class="f mu num" font-size="13">17 releases</text>
-<text x="405.3" y="201.0" class="f mu num" font-size="13">2,023 downloads</text>
+<text x="405.3" y="201.0" class="f mu num" font-size="13">2,024 downloads</text>
 <text x="816.0" y="201.0" class="f mu" font-size="13" text-anchor="end">v0.4.1 · 10 days ago</text>
 <rect x="637.3" y="187.0" width="48.9" height="20" rx="10" fill="none" stroke="#3fb950"/>
 <text x="661.7" y="201.0" class="f" font-size="12" font-weight="500" text-anchor="middle" fill="#3fb950">Latest</text>
