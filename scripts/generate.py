@@ -464,12 +464,15 @@ def collect():
     # API's author filter.
     commits: dict[str, dt.datetime] = {}
     own_shas: set[str] = set()
+    public_shas: set[str] = set()
     foreign: dict[str, tuple[str, str, bool]] = {}
     repository_totals = {}
     for owner, name, private, kind in sources.values():
         for sha, when in my_commits_in(name, author, owner=owner, private=private, totals=repository_totals):
             if private:
                 secrets.add(sha)
+            else:
+                public_shas.add(sha)
             commits.setdefault(sha, when)
             if kind == "own":
                 own_shas.add(sha)
@@ -493,7 +496,10 @@ def collect():
     work = {k: (public, private + gitea_work.get(k, 0)) for k, (public, private) in github_work.items()}
     print("opened in the last year, public / private GitHub / private Gitea: " + ", ".join(
         f"{k} {v[0]} / {v[1]} / {gitea_work.get(k, 0)}" for k, v in github_work.items()))
-    times = [t for t in {**gitea["times"], **commits}.values() if t >= since]
+    recent = {sha: t for sha, t in {**gitea["times"], **commits}.items() if t >= since}
+    times = list(recent.values())
+    # A commit is public when any public repository has it; Gitea repositories are private.
+    public_commits = sum(sha in public_shas for sha in recent)
 
     # Languages of my code in forks and other people's repos: bytes my commits add.
     # A commit that also lives in one of my own repos is already in Linguist's numbers.
@@ -529,7 +535,7 @@ def collect():
             if not card:
                 raise SystemExit("A project card repository is unavailable; nothing was written")
             external_cards[p["repo"]] = card
-    return {"work": work, "gitea_merged_foreign": gitea_work.get("merged_foreign", 0),
+    return {"work": work, "commit_split": (public_commits, len(recent) - public_commits), "gitea_merged_foreign": gitea_work.get("merged_foreign", 0),
             "external_cards": external_cards,
             "cc": d["contributionsCollection"], "repos": repos, "times": times,
             "my_commits": my_commits, "total_commits": total_commits,
@@ -789,9 +795,12 @@ def panel_activity(data) -> tuple[str, dict]:
     work = data.get("work") or {"prs": (cc["totalPullRequestContributions"], 0),
                                 "issues": (cc["totalIssueContributions"], 0)}
 
+    def split(public, hidden):
+        return f"{fmt(public)} public, {fmt(hidden)} private"
+
     def work_item(key, label):
         public, hidden = work[key]
-        return (fmt(public + hidden), f"{label} · {fmt(public)} public, {fmt(hidden)} private" if hidden
+        return (fmt(public + hidden), f"{label} · {split(public, hidden)}" if hidden
                 else f"GitHub public {label}")
     cal = cc["contributionCalendar"]
     activity = development_activity(data)
@@ -800,18 +809,21 @@ def panel_activity(data) -> tuple[str, dict]:
     private = cc["restrictedContributionsCount"]
     active, peak, share = activity["active"], activity["peak"], activity["last30_share"]
     head_label = "GitHub contributions" if private else "GitHub public contributions"
-    combined = activity["source"] == "GitHub + Gitea"
-    note = ("GitHub + Gitea · contributions + additional commits" if combined else provider_scope(data))
+    note = provider_scope(data)
     full = data["has_private"] or data.get("providers", {}).get("gitea", {}).get("status") == "authenticated"
     commits = len(data["times"])
-    items = [(fmt(activity["total"]), "development activity events"),
-             (fmt(commits), "unique commits · " + activity["source"]), (fmt(active), "active days")]
-    github_items = [(fmt(total), "GitHub contributions" + (f" · {fmt(private)} private" if private else "")),
-                    work_item("prs", "pull requests"),
-                    work_item("issues", "issues")]
+    # Contributions: GitHub's calendar plus personal Gitea commits it does not have.
+    hidden = private + activity["gitea_commits"]
+    contributions = (activity["total"] - hidden, hidden)
+    commit_split = data.get("commit_split")
+    items = [(fmt(activity["total"]), "contributions" + (f" · {split(*contributions)}" if hidden else "")),
+             (fmt(commits), "unique commits" + (f" · {split(*commit_split)}" if commit_split else "")),
+             (fmt(active), "active days")]
+    work_items = [work_item("prs", "pull requests"),
+                  work_item("issues", "issues")]
     h = 400
     parts = [box(W, h), *box_header(W, "Development activity", note),
-             *counters(28, 100, items, W - 40), *counters(28, 164, github_items, W - 40)]
+             *counters(28, 100, items, W - 40), *counters(28, 164, work_items, (W - 40) * 2 / 3)]
 
     # heatmap, GitHub calendar geometry
     cell, gap = 11, 3
@@ -836,7 +848,7 @@ def panel_activity(data) -> tuple[str, dict]:
     base = gy + 7 * (cell + gap) + 16
     if peak:
         pd = dt.date.fromisoformat(peak["date"])
-        busiest = f"Busiest day: {fmt(peak['contributionCount'])} events on {pd:%b} {pd.day}"
+        busiest = f"Busiest day: {fmt(peak['contributionCount'])} contributions on {pd:%b} {pd.day}"
     else:
         busiest = "No development activity in this window"
     parts.append(text(28, base + 9, busiest + f" · {share}% of activity in the last 30 days", "f mu", 12))
@@ -844,10 +856,11 @@ def panel_activity(data) -> tuple[str, dict]:
 
     stats = {"total": total, "private": private, "label": head_label, "active": active,
              "commits": commits, "commits_all": full, "prs": work["prs"][0],
-             "issues": work["issues"][0], "work": work, "peak": peak, "last30_share": share,
+             "issues": work["issues"][0], "work": work,
+             "contributions": contributions, "commit_split": commit_split, "peak": peak, "last30_share": share,
              "github_active": activity["github_active"], "activity": activity}
     return svg(W, h, "\n".join(parts), f"Development activity · {activity['source']}: "
-               f"{activity['total']} events on {active} active days"), stats
+               f"{activity['total']} contributions on {active} active days"), stats
 
 
 def panel_languages(data) -> tuple[str, list]:
@@ -1146,23 +1159,22 @@ def numbers_block(act, langs, rhythm, ship, providers=None) -> str:
         public, hidden = act["work"][key]
         return f"{fmt(public + hidden)} {label} ({fmt(public)} public, {fmt(hidden)} private)"
     lines = ["| | |", "|---|---|"]
-    tot = f"{fmt(act['total'])} {act['label']}"
-    if act["private"]:
-        tot += f" (incl. {fmt(act['private'])} private, counted anonymously)"
+
+    def split(pair):
+        return f" ({fmt(pair[0])} public, {fmt(pair[1])} private)" if pair else ""
     activity = act["activity"]
     peak = activity["peak"]
-    busiest = f"{peak['date']}: {fmt(peak['contributionCount'])} events" if peak else "none"
-    lines += [f"| Development activity | {fmt(activity['total'])} events on {act['active']} active days · {activity['source']} |",
-              f"| GitHub calendar | {tot} on {act['github_active']} GitHub-active days |",
-              f"| Unique commits | {fmt(act['commits'])} · {activity['source']} |",
-              f"| Opened in the last year | {opened('prs', 'pull requests')} · {opened('issues', 'issues')} · {activity['source']} |",
-              f"| Daily development activity | busiest day {busiest} · {activity['last30_share']}% in the last 30 days |",
+    busiest = f"{peak['date']}: {fmt(peak['contributionCount'])} contributions" if peak else "none"
+    lines += [f"| Contributions | {fmt(activity['total'])}{split(act['contributions'])} on {act['active']} active days |",
+              f"| Unique commits | {fmt(act['commits'])}{split(act['commit_split'])} |",
+              f"| Opened in the last year | {opened('prs', 'pull requests')} · {opened('issues', 'issues')} |",
+              f"| Daily activity | busiest day {busiest} · {activity['last30_share']}% in the last 30 days |",
               f"| Releases | {ship['releases']} published since {ship['since']} · {fmt(ship['downloads'])} asset downloads |",
               f"| Commit rhythm | busiest hour {rhythm['peak']} · {rhythm['night']}% between 00:00 and 06:00 {TZ_LABEL} · {rhythm['weekend']}% on weekends |",
               "| Languages | " + " · ".join(f"{n} {p}%" for n, p, _ in langs) + " |"]
     scope = provider_scope({"providers": providers or {}})
     return ("<details>\n<summary>The same numbers as text</summary>\n\n" + "\n".join(lines) +
-            f"\n\n<sub>Sources: {scope}. Heatmap events are GitHub contributions plus additional personal Gitea commits, deduplicated by SHA after mirror exclusion. GitHub's original contribution calendar is reported separately.</sub>\n</details>")
+            f"\n\n<sub>Sources: {scope}. Contributions are GitHub's calendar plus personal Gitea commits, deduplicated by SHA after mirror exclusion. Private work is counted, never named.</sub>\n</details>")
 
 
 SVG_REFERENCE = re.compile(r'''(?P<prefix>\b(?:src|srcset)=["'])assets/(?P<base>[A-Za-z0-9_.-]+-(?:light|dark))(?:\.[a-f0-9]{64})?\.svg(?:\?[^"']*)?(?P<quote>["'])''')

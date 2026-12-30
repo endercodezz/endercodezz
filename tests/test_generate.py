@@ -148,6 +148,12 @@ class CollectTest(unittest.TestCase):
         self.assertNotIn("C++", self.data["contrib_langs"])
         self.assertIn("1 merges skipped", self.out.getvalue())
 
+    def test_commit_split_counts_a_commit_as_public_if_any_public_repository_has_it(self):
+        data = g.collect()
+        public, private = data["commit_split"]
+        self.assertEqual(public + private, len(data["times"]))
+        self.assertEqual(private, 2)                          # p1 and o1 exist only in private repositories
+
     def test_history_is_paginated(self):
         alpha = [c for c in self.gh.calls if c[0] is g.HISTORY_Q and c[3]["name"] == "alpha"]
         self.assertEqual([c[3]["after"] for c in alpha], [None, "1"])

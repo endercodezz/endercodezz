@@ -104,13 +104,14 @@ class ActivityTest(unittest.TestCase):
             g.panel_activity(data)
 
     def test_svg_labels_heatmap_levels_and_layout(self):
-        data = fixture()
+        data = {**fixture(), "commit_split": (1, 5)}
         for theme in g.THEMES.values():
             with mock.patch.object(g, "T", theme):
                 svg, _ = g.panel_activity(data)
             self.assertIn("Development activity", svg)
-            self.assertIn("unique commits · GitHub + Gitea", svg)
-            self.assertIn("GitHub contributions", svg)
+            self.assertIn(">GitHub + Gitea<", svg)
+            self.assertIn("contributions · 8 public, 5 private", svg)
+            self.assertIn("unique commits · 1 public, 5 private", svg)
             self.assertIn("GitHub public pull requests", svg)
             self.assertIn("GitHub public issues", svg)
             self.assertNotIn("commits, both hosts", svg)
@@ -118,9 +119,9 @@ class ActivityTest(unittest.TestCase):
             cells = [e for e in root.iter() if e.tag.endswith("rect") and e.get("width") == "11"]
             self.assertEqual(len(cells), 40)
             self.assertEqual(sum(e.get("fill") != theme["heat"][0] for e in cells), 4)
-            for row in (120.0, 184.0):
+            for row, count in ((120.0, 3), (184.0, 2)):
                 labels = [e for e in root.iter() if e.tag.endswith("text") and float(e.get("y")) == row]
-                self.assertEqual(len(labels), 3)
+                self.assertEqual(len(labels), count)
                 for label in labels:
                     self.assertLess(g.width_of(label.text, 12.5), (g.W - 40) / 3 - 16)
 
@@ -139,8 +140,7 @@ class ActivityTest(unittest.TestCase):
         self.assertEqual(payload["activity"]["active_days"], 4)
         self.assertEqual(payload["activity"]["busiest_day"], {
             "date": "2026-11-05", "count": 6, "github_contributions": 4, "gitea_commits": 2})
-        self.assertIn("13 events on 4 active days", readme)
-        self.assertIn("9 GitHub contributions", readme)
+        self.assertIn("13 (8 public, 5 private) on 4 active days", readme)
         out.update({"stats.json": json.dumps(payload), "README.md": readme})
         with mock.patch("sys.stdout", new_callable=io.StringIO):
             g.leak_check(out, {"private-only-sha", "private-offset-sha", "private-project"})

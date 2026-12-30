@@ -69,7 +69,8 @@ GitHub's contribution calendar retains its original meaning. The Development act
 only after excluding SHAs already present in GitHub history. It aggregates UTC
 dates within the original GitHub calendar window. Active days, busiest day and
 last-30-day figures use this mixed development-event series, not a fabricated
-GitHub contribution total. The original GitHub total is displayed separately.
+GitHub contribution total. The panel shows this sum as contributions, split into
+public and private; the original GitHub total stays in stats.json.
 Commit rhythm, language shares and private release aggregates also include
 deduplicated Gitea data when authenticated.
 
