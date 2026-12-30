@@ -29,7 +29,7 @@ class API:
         self.token = token
         self.opener = urllib.request.build_opener(NoRedirect())
 
-    def get(self, path, *, text=False, diff=False):
+    def get(self, path, *, text=False, diff=False, optional=False):
         req = urllib.request.Request(BASE + "/api/v1" + path, headers={
             "Authorization": "token " + self.token,
             "User-Agent": "profile-readme-generator", "Accept": "text/plain" if text else "application/json"})
@@ -40,15 +40,17 @@ class API:
         except urllib.error.HTTPError as exc:
             if diff and exc.code in (404, 422):
                 return None
+            if optional and exc.code == 403:
+                return []            # the token has no scope for this endpoint
             status = "authentication/access failed" if exc.code in (401, 403) else "API request failed"
             raise SystemExit("Gitea " + status + "; combined statistics were not written") from None
         except Exception:
             raise SystemExit("Gitea API response unavailable or invalid; combined statistics were not written") from None
 
-    def pages(self, path, field=None):
+    def pages(self, path, field=None, optional=False):
         page = 1
         while True:
-            response = self.get(path + ("&" if "?" in path else "?") + f"limit=50&page={page}")
+            response = self.get(path + ("&" if "?" in path else "?") + f"limit=50&page={page}", **({"optional": True} if optional else {}))
             items = response[field] if field else response
             if not isinstance(items, list):
                 raise SystemExit("Gitea pagination response invalid; nothing was written")
@@ -130,8 +132,32 @@ def diff_languages(diff, files, language_of, added_bytes, secrets, stats):
     return out
 
 
+def opened_work(api, records, user_id, since):
+    """Pull requests and issues I opened since the given time in canonical private
+    repositories. Counts only: no title, number or repository leaves this function.
+    merged_foreign (all time) skips repositories I own or administer."""
+    out = Counter(prs=0, issues=0, merged_foreign=0)
+    for record in records:
+        repo, prefix = record["repo"], record["prefix"]
+        if repo.get("empty"):
+            continue
+        for kind, enabled, path in (("prs", "has_pull_requests", "/pulls?state=all"),
+                                    ("issues", "has_issues", "/issues?state=all&type=issues")):
+            if not repo.get(enabled, True):
+                continue
+            for item in api.pages(prefix + path, optional=True):
+                if (item.get("user") or {}).get("id") != user_id:
+                    continue
+                if dt.datetime.fromisoformat(item["created_at"].replace("Z", "+00:00")) >= since:
+                    out[kind] += 1
+                if kind == "prs" and item.get("merged") and repo["owner"]["id"] != user_id \
+                        and not (repo.get("permissions") or {}).get("admin"):
+                    out["merged_foreign"] += 1
+    return dict(out)
+
+
 def collect(token, github_sources, github_shas, github_own_shas, language_of, added_bytes,
-            secrets, *, api=None, mirrors=None, github_public=None):
+            secrets, *, api=None, mirrors=None, github_public=None, since=None):
     if not token:
         return {"status": "missing_token", "raw": None, "included": None, "times": {},
                 "own_shas": set(), "languages": Counter(), "releases": []}
@@ -286,6 +312,7 @@ def collect(token, github_sources, github_shas, github_own_shas, language_of, ad
         return {**summary, "language_bytes": dict(languages), "activity": activity}, times, all_own - set(excluded_shas), languages, releases
     raw, _, _, _, _ = aggregate(set(records))
     included, times, own_shas, languages, releases = aggregate(included_keys, github_own_shas | github_shas)
-    return {"status": "authenticated", "raw": raw, "included": included, "times": times,
+    work = opened_work(api, [records[key] for key in sorted(included_keys)], user["id"], since) if since else {}
+    return {"status": "authenticated", "work": work, "raw": raw, "included": included, "times": times,
             "own_shas": own_shas, "languages": languages, "releases": releases,
             "mirrors_excluded": len(records) - len(included_keys), "diagnostics": dict(diagnostics)}

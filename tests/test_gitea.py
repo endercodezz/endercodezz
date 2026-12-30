@@ -57,7 +57,7 @@ class FakeGitea:
             return "diff --git a/private-source.rs b/private-source.rs\n--- /dev/null\n+++ b/private-source.rs\n@@ -0,0 +1 @@\n+é\n"
         return next(c for commits in self.commits.values() for c in commits if c["sha"] == sha)
 
-    def pages(self, path, field=None):
+    def pages(self, path, field=None, **kwargs):
         self.calls.append(path)
         if path.startswith("/repos/search?"):
             assert "private=true" in path and "is_private=true" in path
@@ -71,6 +71,13 @@ class FakeGitea:
             yield {"draft": False, "published_at": DATE, "name": "private-release-" + name,
                    "tag_name": "private-tag", "assets": [{"name": "private-binary", "download_count": 4}]}
             yield {"draft": True, "published_at": DATE, "assets": []}
+        elif "/pulls?" in path or "/issues?" in path:
+            assert "state=all" in path and kwargs["optional"]
+            assert name != "mirror-hidden", "Mirrors must not be counted twice"
+            old = (g.NOW - dt.timedelta(days=500)).isoformat()
+            yield {"user": {"id": 7}, "created_at": DATE, "merged": True, "title": "private-title"}
+            yield {"user": {"id": 7}, "created_at": old, "merged": True}
+            yield {"user": {"id": 9}, "created_at": DATE, "merged": True}
         elif path.endswith("/push_mirrors"):
             yield {"remote_address": "https://github.com/endercodezz/alpha.git"}
         else:
@@ -99,6 +106,12 @@ class GiteaTest(unittest.TestCase):
         self.assertEqual(data["diagnostics"], {"merges_skipped": 1, "unavailable_diffs": 1, "unmeasured_files": 0})
         self.assertEqual(len(data["releases"]), 2)
         self.assertTrue(all(r["repo"] == g.PRIVATE and r["tag"] is None for r in data["releases"]))
+
+    def test_opened_work_counts_only_mine_in_the_window_outside_mirrors(self):
+        since = g.NOW - dt.timedelta(days=365)
+        self.assertEqual(self.collect(since=since)["work"], {"prs": 2, "issues": 2, "merged_foreign": 2})
+        self.api.repos[1]["permissions"] = {"admin": True}
+        self.assertEqual(self.collect(since=since)["work"]["merged_foreign"], 0)
 
     def test_explicit_mapping_works_when_mirror_names_differ(self):
         self.api.repos[2].pop("original_url")
@@ -223,6 +236,14 @@ class GiteaTest(unittest.TestCase):
 
 
 class ApiTest(unittest.TestCase):
+    def test_only_optional_endpoints_tolerate_a_missing_scope(self):
+        api = s.API("x")
+        api.opener = mock.Mock()
+        api.opener.open.side_effect = urllib.error.HTTPError("u", 403, "", {}, None)
+        self.assertEqual(list(api.pages("/x", optional=True)), [])
+        with self.assertRaises(SystemExit):
+            list(api.pages("/x"))
+
     def test_existing_public_readme_prose_is_preserved_but_new_private_values_fail(self):
         before = 'Public framework\n<!-- numbers:start -->\nold\n<!-- numbers:end -->\n'
         after = before.replace('old\n', '123 commits\n')

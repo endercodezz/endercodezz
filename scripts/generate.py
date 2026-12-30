@@ -145,6 +145,18 @@ query($login: String!) {
   }
 }"""
 
+# PRs and issues I opened; the search index covers every repository the token can read.
+WORK_Q = "query($q: String!) { search(query: $q, type: ISSUE) { issueCount } }"
+
+# A project card for a repository that belongs to someone else (profile.json "owner").
+CARD_Q = """
+query($owner: String!, $name: String!) {
+  repository(owner: $owner, name: $name) {
+    name stargazerCount forkCount primaryLanguage { name color }
+    releases(first: 1, orderBy: {field: CREATED_AT, direction: DESC}) { nodes { tagName publishedAt isDraft } }
+  }
+}"""
+
 VIEWER_Q = "query { viewer { login } }"
 
 PRIVATE_Q = """
@@ -362,6 +374,14 @@ def my_commit_count(repo: str, author: str) -> int:
     return repo_commit_counts(repo, author)[0]
 
 
+def opened_on_github(since: dt.datetime) -> dict:
+    """{"prs": (public, private), "issues": (public, private)} opened since a date."""
+    def count(kind, visibility):
+        return gql(WORK_Q, private=True, q=f"is:{kind} is:{visibility} author:{USER} "
+                                           f"created:>={since:%Y-%m-%d}")["search"]["issueCount"]
+    return {name: (count(kind, "public"), count(kind, "private")) for name, kind in (("prs", "pr"), ("issues", "issue"))}
+
+
 # ---------------------------------------------------------------- data
 def collect():
     d = gql(PROFILE_Q, login=USER)["user"]
@@ -457,7 +477,7 @@ def collect():
                 foreign.setdefault(sha, (owner, name, private))
     try:
         gitea = gitea_stats.collect(GITEA_TOKEN, sources, set(commits), own_shas,
-                                  language_of, added_bytes, secrets, github_public=public_metadata)
+                                  language_of, added_bytes, secrets, github_public=public_metadata, since=since)
     except Exception:
         raise SystemExit("Gitea collection failed; private diagnostics suppressed; nothing was written") from None
     if gitea["status"] == "authenticated":
@@ -469,6 +489,10 @@ def collect():
     else:
         print("Gitea: GITEA_TOKEN missing; publishing explicitly GitHub-only statistics")
     additional_gitea = additional_gitea_activity(gitea["times"], commits)
+    github_work, gitea_work = opened_on_github(since), gitea.get("work") or {}
+    work = {k: (public, private + gitea_work.get(k, 0)) for k, (public, private) in github_work.items()}
+    print("opened in the last year, public / private GitHub / private Gitea: " + ", ".join(
+        f"{k} {v[0]} / {v[1]} / {gitea_work.get(k, 0)}" for k, v in github_work.items()))
     times = [t for t in {**gitea["times"], **commits}.values() if t >= since]
 
     # Languages of my code in forks and other people's repos: bytes my commits add.
@@ -498,7 +522,16 @@ def collect():
     providers["gitea"]["diagnostics"] = gitea.get("diagnostics", {})
     contrib_langs.update(gitea["languages"])
     releases += gitea["releases"]
-    return {"cc": d["contributionsCollection"], "repos": repos, "times": times,
+    external_cards = {}
+    for p in CONFIG["featured"] + CONFIG["more"]:
+        if p.get("owner"):
+            card = gql(CARD_Q, owner=p["owner"], name=p["repo"], missing_ok=True).get("repository")
+            if not card:
+                raise SystemExit("A project card repository is unavailable; nothing was written")
+            external_cards[p["repo"]] = card
+    return {"work": work, "gitea_merged_foreign": gitea_work.get("merged_foreign", 0),
+            "external_cards": external_cards,
+            "cc": d["contributionsCollection"], "repos": repos, "times": times,
             "my_commits": my_commits, "total_commits": total_commits,
             "releases": releases, "private_langs": private_langs,
             "contrib_langs": contrib_langs, "has_private": has_private, "secrets": secrets,
@@ -658,6 +691,10 @@ def display_name(repo: str) -> str:
     return repo
 
 
+def own_projects() -> list[dict]:
+    return [p for p in CONFIG["featured"] + CONFIG["more"] if not p.get("owner")]
+
+
 def project_order() -> list[str]:
     return [p["repo"] for p in CONFIG["featured"] + CONFIG["more"]]
 
@@ -748,6 +785,14 @@ def development_activity(data):
 
 def panel_activity(data) -> tuple[str, dict]:
     cc = data["cc"]
+    # Without split counts (no owner token) only GitHub's public totals are known.
+    work = data.get("work") or {"prs": (cc["totalPullRequestContributions"], 0),
+                                "issues": (cc["totalIssueContributions"], 0)}
+
+    def work_item(key, label):
+        public, hidden = work[key]
+        return (fmt(public + hidden), f"{label} · {fmt(public)} public, {fmt(hidden)} private" if hidden
+                else f"GitHub public {label}")
     cal = cc["contributionCalendar"]
     activity = development_activity(data)
     weeks, days = activity["weeks"], activity["days"]
@@ -762,8 +807,8 @@ def panel_activity(data) -> tuple[str, dict]:
     items = [(fmt(activity["total"]), "development activity events"),
              (fmt(commits), "unique commits · " + activity["source"]), (fmt(active), "active days")]
     github_items = [(fmt(total), "GitHub contributions" + (f" · {fmt(private)} private" if private else "")),
-                    (fmt(cc["totalPullRequestContributions"]), "GitHub public pull requests"),
-                    (fmt(cc["totalIssueContributions"]), "GitHub public issues")]
+                    work_item("prs", "pull requests"),
+                    work_item("issues", "issues")]
     h = 400
     parts = [box(W, h), *box_header(W, "Development activity", note),
              *counters(28, 100, items, W - 40), *counters(28, 164, github_items, W - 40)]
@@ -798,8 +843,8 @@ def panel_activity(data) -> tuple[str, dict]:
     parts += legend(W - 20, base)
 
     stats = {"total": total, "private": private, "label": head_label, "active": active,
-             "commits": commits, "commits_all": full, "prs": cc["totalPullRequestContributions"],
-             "issues": cc["totalIssueContributions"], "peak": peak, "last30_share": share,
+             "commits": commits, "commits_all": full, "prs": work["prs"][0],
+             "issues": work["issues"][0], "work": work, "peak": peak, "last30_share": share,
              "github_active": activity["github_active"], "activity": activity}
     return svg(W, h, "\n".join(parts), f"Development activity · {activity['source']}: "
                f"{activity['total']} events on {active} active days"), stats
@@ -956,6 +1001,11 @@ def panel_shipping(data) -> tuple[str, dict]:
 
 
 def repo_stats(data, name):
+    if name in data.get("external_cards", {}):
+        # Someone else's project: its releases are shown on the card only and
+        # never enter my release totals.
+        r = data["external_cards"][name]
+        return r, [{"tag": x["tagName"]} for x in r["releases"]["nodes"] if x["publishedAt"] and not x["isDraft"]]
     r = next(x for x in data["repos"] if x["name"] == name)
     rels = sorted((x for x in data["releases"] if x["repo"] == name), key=lambda x: x["at"], reverse=True)
     return r, rels
@@ -1035,7 +1085,7 @@ def export_json(data, act, langs, rhythm, ship, generated_at=None) -> str:
     as the PRIVATE bucket (no names, no tags); everything else is public info."""
     days = [x for w in data["cc"]["contributionCalendar"]["weeks"] for x in w["contributionDays"]]
     projects = []
-    for p in CONFIG["featured"] + CONFIG["more"]:
+    for p in own_projects():
         r, rels = repo_stats(data, p["repo"])
         projects.append({
             "repo": p["repo"], "name": p.get("name", p["repo"]),
@@ -1092,6 +1142,9 @@ def export_json(data, act, langs, rhythm, ship, generated_at=None) -> str:
 
 
 def numbers_block(act, langs, rhythm, ship, providers=None) -> str:
+    def opened(key, label):
+        public, hidden = act["work"][key]
+        return f"{fmt(public + hidden)} {label} ({fmt(public)} public, {fmt(hidden)} private)"
     lines = ["| | |", "|---|---|"]
     tot = f"{fmt(act['total'])} {act['label']}"
     if act["private"]:
@@ -1102,7 +1155,7 @@ def numbers_block(act, langs, rhythm, ship, providers=None) -> str:
     lines += [f"| Development activity | {fmt(activity['total'])} events on {act['active']} active days · {activity['source']} |",
               f"| GitHub calendar | {tot} on {act['github_active']} GitHub-active days |",
               f"| Unique commits | {fmt(act['commits'])} · {activity['source']} |",
-              f"| GitHub public activity | {fmt(act['prs'])} pull requests · {fmt(act['issues'])} issues |",
+              f"| Opened in the last year | {opened('prs', 'pull requests')} · {opened('issues', 'issues')} · {activity['source']} |",
               f"| Daily development activity | busiest day {busiest} · {activity['last30_share']}% in the last 30 days |",
               f"| Releases | {ship['releases']} published since {ship['since']} · {fmt(ship['downloads'])} asset downloads |",
               f"| Commit rhythm | busiest hour {rhythm['peak']} · {rhythm['night']}% between 00:00 and 06:00 {TZ_LABEL} · {rhythm['weekend']}% on weekends |",
@@ -1319,7 +1372,7 @@ def render_all(data) -> tuple[dict[str, str], tuple]:
                   "rhythm": rh_svg, "shipping": sh_svg}
         for p in CONFIG["featured"]:
             panels[f"card-{p['repo'].lower()}"] = card_featured(data, p)
-        for p in CONFIG["more"]:
+        for p in (p for p in CONFIG["more"] if p.get("card", True)):
             panels[f"card-{p['repo'].lower()}"] = card_small(data, p)
         out.update({f"{k}-{theme}.svg": v for k, v in panels.items()})
         stats = (act, langs, rhythm, ship)
@@ -1342,7 +1395,10 @@ def main():
     if n != 1:
         sys.exit("README is missing the <!-- numbers:start/end --> markers")
 
-    src = update_merged_counts(src, merged_pr_counts())
+    merged = merged_pr_counts()
+    if merged["private"]:            # unreadable GitHub part: keep the last full number
+        merged["private"] += data["gitea_merged_foreign"]
+    src = update_merged_counts(src, merged)
 
     out["stats.json"] = export_json(data, act, langs, rhythm, ship, generated_at)
     out, src = prepare_publication(out, src, generated_at)

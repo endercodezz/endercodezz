@@ -101,6 +101,12 @@ class FakeGitHub:
         if query is g.ALLTIME_Q:
             return {"repository": {"defaultBranchRef": {"target": {
                 "yours": {"totalCount": 7}, "total": {"totalCount": 19}}}}}
+        if query is g.WORK_Q:
+            assert private, "work queries cover private repositories"
+            return {"search": {"issueCount": 5 if "is:public" in v["q"] else 2}}
+        if query is g.CARD_Q:
+            return {"repository": {**repo_node(v["name"]), "releases": {"nodes": [
+                {"tagName": "v9.9", "publishedAt": RECENT, "isDraft": False}]}}}
         raise AssertionError("unexpected query")
 
     def rest(self, path, private=False):
@@ -209,6 +215,24 @@ def fake_cc():
             "totalPullRequestReviewContributions": 0, "restrictedContributionsCount": 0,
             "contributionCalendar": {"totalContributions": sum(d["contributionCount"] for d in days),
                                      "weeks": [{"contributionDays": days[i:i + 7]} for i in range(0, 364, 7)]}}
+
+
+class ProjectCardTest(CollectTest):
+    def test_foreign_card_and_hidden_card_stay_out_of_each_others_way(self):
+        config = {**g.CONFIG, "featured": [], "more": [
+            {"repo": "alpha", "desc": "d", "card": False}, {"repo": "theirs", "owner": "someone", "desc": "d"}]}
+        with mock.patch.object(g, "CONFIG", config):
+            data = g.collect()
+            data["cc"] = fake_cc()
+            data["releases"] = [{"repo": "alpha", "tag": "v1", "at": g.NOW - dt.timedelta(days=2), "downloads": 1}]
+            out, stats = g.render_all(data)
+            public = json.loads(g.export_json(data, *stats))
+        self.assertIn("v9.9", out["card-theirs-dark.svg"])
+        self.assertNotIn("card-alpha-dark.svg", out)
+        self.assertEqual([p["repo"] for p in public["projects"]], ["alpha"])
+        self.assertEqual([r["repo"] for r in public["releases"]], ["alpha"])
+        self.assertIn("pull requests · 5 public, 2 private", out["activity-dark.svg"])
+        self.assertIn("7 issues (5 public, 2 private)", g.numbers_block(*stats, data["providers"]))
 
 
 class FeaturedCommitTest(unittest.TestCase):

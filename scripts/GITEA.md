@@ -58,8 +58,14 @@ added bytes from commits whose primary author resolves to the authenticated
 account. Shared commits are measured once, with full owned-repository sizes
 taking precedence over patch bytes.
 
-GitHub's contribution calendar and its PR/issue metrics retain their original
-meaning. The Development activity heatmap adds personal canonical Gitea commits
+Pull requests and issues opened in the last year are summed over GitHub (public and
+readable private repositories) and canonical private Gitea repositories, and shown as
+"N public, N private". The token needs `read:repository` for pull requests and
+`read:issue` for issues; without a scope that part is left out, and the Actions log
+line "opened in the last year" shows each provider's share. The JSON fields
+`pull_requests` and `issues` stay GitHub public counts.
+
+GitHub's contribution calendar retains its original meaning. The Development activity heatmap adds personal canonical Gitea commits
 only after excluding SHAs already present in GitHub history. It aggregates UTC
 dates within the original GitHub calendar window. Active days, busiest day and
 last-30-day figures use this mixed development-event series, not a fabricated

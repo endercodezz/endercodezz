@@ -22,6 +22,7 @@
       ]
     }
   ],
+  "_more": "\"card\": false keeps a project in stats.json for enderlit.com without a README card. \"owner\" marks a project that belongs to someone else: card only, never in my totals.",
   "more": [
     {
       "repo": "AnimeBox",
@@ -32,12 +33,14 @@
       "repo": "enderlitplayer",
       "name": "Enderlit Player",
       "kicker": "Python · Qt",
-      "desc": "A minimal desktop player for local music libraries. 2.0 is a full rewrite with a dark-first UI and tests."
+      "desc": "A minimal desktop player for local music libraries. 2.0 is a full rewrite with a dark-first UI and tests.",
+      "card": false
     },
     {
       "repo": "3Dropia",
       "kicker": "Python · Windows",
-      "desc": "Drag files in, press send: a tiny frontend for FBI Remote Install that pushes .cia / .3dsx to a 3DS over LAN."
+      "desc": "Drag files in, press send: a tiny frontend for FBI Remote Install that pushes .cia / .3dsx to a 3DS over LAN.",
+      "card": false
     },
     {
       "repo": "camarades",
@@ -48,7 +51,14 @@
     {
       "repo": "GLaGOL",
       "kicker": "Rust · Windows",
-      "desc": "An open voice assistant for Windows that speaks Russian. Simple requests run locally, the rest goes to any model you connect."
+      "desc": "An open voice assistant for Windows that speaks Russian. Simple requests run locally, the rest goes to any model you connect.",
+      "card": false
+    },
+    {
+      "repo": "DURKLEYNmusic",
+      "owner": "pifagor4ikh",
+      "kicker": "Go · Discord · Telegram",
+      "desc": "A music bot in Go: finds tracks on YouTube and SoundCloud, plays them in Discord voice channels and sends audio files in Telegram."
     }
   ],
   "_language_highlight": "Languages that always get their own row in the language chart, with their real share of bytes, when they exist in the data. Never adds a language that is not there.",
