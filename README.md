@@ -23,6 +23,16 @@ I like making software run where it was never meant to: a PSP game on a New 3DS,
   <a href="https://github.com/endercodezz/3Dropia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-3dropia-dark.fc89f0a852819709bc46cfe10155a8c0e240add782e60b645c82e1de8f20fd5c.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-3dropia-light.3e00823ef8b3a9250eb79dc9029d3e0f93ac71f6eac9800ef2bd64546e48b190.svg"><img src="assets/card-3dropia-dark.fc89f0a852819709bc46cfe10155a8c0e240add782e60b645c82e1de8f20fd5c.svg" width="49%" alt="3Dropia: send files to a 3DS over LAN"></picture></a>
 </p>
 
+## Contributions to other projects
+
+| Project | What it is | Merged PRs |
+|---|---|---:|
+| [**Flowseal/tg-ws-proxy**](https://github.com/Flowseal/tg-ws-proxy) | Local MTProto proxy that helps Telegram load where it is throttled | [<!-- merged:Flowseal/tg-ws-proxy -->2<!-- merged:end -->](https://github.com/Flowseal/tg-ws-proxy/pulls?q=is%3Apr+is%3Amerged+author%3Aendercodezz) |
+| [**pifagor4ikh/DURKLEYNmusic**](https://github.com/pifagor4ikh/DURKLEYNmusic) | Music bot in Go for Discord voice channels and Telegram | [<!-- merged:pifagor4ikh/DURKLEYNmusic -->19<!-- merged:end -->](https://github.com/pifagor4ikh/DURKLEYNmusic/pulls?q=is%3Apr+is%3Amerged+author%3Aendercodezz) |
+| [**pifagor4ikh/CLAUDE-BRAINROT**](https://github.com/pifagor4ikh/CLAUDE-BRAINROT) | Brainrot videos beside the chat while Claude Code or Codex works | [<!-- merged:pifagor4ikh/CLAUDE-BRAINROT -->5<!-- merged:end -->](https://github.com/pifagor4ikh/CLAUDE-BRAINROT/pulls?q=is%3Apr+is%3Amerged+author%3Aendercodezz) |
+| [**timrogoz5-afk/umc22-pulse**](https://github.com/timrogoz5-afk/umc22-pulse) | Unofficial ASIO driver for the Behringer UMC22 on Windows | [<!-- merged:timrogoz5-afk/umc22-pulse -->1<!-- merged:end -->](https://github.com/timrogoz5-afk/umc22-pulse/pulls?q=is%3Apr+is%3Amerged+author%3Aendercodezz) |
+| Private repositories | | <!-- merged:private -->26<!-- merged:end --> |
+
 ## By the numbers
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.458f021e3dde7107191fef636d842e31445c25c66e8a6abfc64a0a6c6c321d1b.svg"><source media="(prefers-color-scheme: light)" srcset="assets/activity-light.cb63367011579d4a9ba572ebdeadafaeb77fcab6ccd1233ac328f2ffca139d42.svg"><img src="assets/activity-dark.458f021e3dde7107191fef636d842e31445c25c66e8a6abfc64a0a6c6c321d1b.svg" width="100%" alt="Daily development activity from the available providers"></picture>

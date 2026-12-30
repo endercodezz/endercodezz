@@ -21,6 +21,25 @@ def outputs():
             "stats.json": json.dumps({"generated": STAMP.isoformat()})}
 
 
+class MergedCountsTest(unittest.TestCase):
+    ROW = "[<!-- merged:Foo/Bar -->2<!-- merged:end -->](x) <!-- merged:private -->5<!-- merged:end -->\n"
+
+    def test_counts_group_private_skip_administered_and_paginate(self):
+        def page(repos, cursor):
+            return {"search": {"pageInfo": {"hasNextPage": bool(cursor), "endCursor": cursor}, "nodes": [
+                {"repository": {"nameWithOwner": n, "isPrivate": p, "viewerPermission": v}} for n, p, v in repos]}}
+        pages = [page([("Foo/Bar", False, "READ"), ("x/hidden", True, "WRITE")], "c"),
+                 page([("Foo/Bar", False, "READ"), ("org/mine", False, "ADMIN"), ("org/secret", True, "ADMIN")], None)]
+        with mock.patch.object(g, "gql", side_effect=pages):
+            self.assertEqual(dict(g.merged_pr_counts()), {"foo/bar": 2, "private": 1})
+
+    def test_only_digits_change_and_missing_repositories_keep_their_number(self):
+        after = g.update_merged_counts(self.ROW, {"foo/bar": 13})
+        self.assertEqual(after, self.ROW.replace("-->2<", "-->13<"))
+        self.assertEqual(g.static_readme(after), g.static_readme(self.ROW))
+        self.assertNotEqual(g.static_readme(after.replace("13", "name")), g.static_readme(self.ROW))
+
+
 class PublicationTest(unittest.TestCase):
     def test_full_content_hashes_update_all_src_and_srcset_and_preserve_themes(self):
         files, readme = g.prepare_publication(outputs(), README, STAMP)

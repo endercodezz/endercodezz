@@ -1122,6 +1122,39 @@ def refresh_block(generated_at):
     return "<!-- refresh:start -->\n<sub>" + text + "</sub>\n<!-- refresh:end -->"
 
 
+MERGED_COUNT = re.compile(r"(<!-- merged:([\w./-]+) -->)\d+(<!-- merged:end -->)")
+MERGED_Q = """
+query($q: String!, $after: String) {
+  search(query: $q, type: ISSUE, first: 100, after: $after) {
+    pageInfo { hasNextPage endCursor }
+    nodes { ... on PullRequest { repository { nameWithOwner isPrivate viewerPermission } } }
+  }
+}
+"""
+
+
+def merged_pr_counts() -> Counter:
+    """My merged PRs in other people's repositories. Private ones share a single
+    "private" bucket and are never named; repositories I administer are mine."""
+    counts, after = Counter(), None
+    while True:
+        page = gql(MERGED_Q, private=True, q=f"is:pr is:merged author:{USER} -user:{USER}", after=after)["search"]
+        for node in page["nodes"]:
+            repo = (node or {}).get("repository")
+            if repo and repo["viewerPermission"] != "ADMIN":
+                counts["private" if repo["isPrivate"] else repo["nameWithOwner"].lower()] += 1
+        if not page["pageInfo"]["hasNextPage"]:
+            return counts
+        after = page["pageInfo"]["endCursor"]
+
+
+def update_merged_counts(readme: str, counts) -> str:
+    """Only digits change. A repository missing from the data (renamed, or not
+    readable with this token) keeps its last known number."""
+    return MERGED_COUNT.sub(lambda m: m[1] + str(counts[m[2].lower()]) + m[3]
+                            if counts.get(m[2].lower()) else m[0], readme)
+
+
 def prepare_publication(outputs, readme, generated_at):
     """Content-address every SVG; unchanged bytes retain exactly the same URL."""
     files, paths = {}, {}
@@ -1152,6 +1185,7 @@ def prepare_publication(outputs, readme, generated_at):
 
 def static_readme(readme):
     """Only generated numbers, refresh text and known SVG identities may change."""
+    readme = MERGED_COUNT.sub(r"\1\3", readme)
     readme = re.sub(r"<!-- (numbers|refresh):start -->.*?<!-- \1:end -->", "", readme, flags=re.S)
     return SVG_REFERENCE.sub(lambda m: m["prefix"] + "assets/" + m["base"] + ".svg" + m["quote"], readme).strip()
 
@@ -1307,6 +1341,8 @@ def main():
                      lambda m: m.group(1) + block + "\n" + m.group(2), src, flags=re.S)
     if n != 1:
         sys.exit("README is missing the <!-- numbers:start/end --> markers")
+
+    src = update_merged_counts(src, merged_pr_counts())
 
     out["stats.json"] = export_json(data, act, langs, rhythm, ship, generated_at)
     out, src = prepare_publication(out, src, generated_at)
