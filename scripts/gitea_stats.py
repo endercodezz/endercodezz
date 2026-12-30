@@ -8,15 +8,25 @@ language/release/repository statistics; mirror copies supply none of these.
 from __future__ import annotations
 
 import datetime as dt
+import http.client
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
 
 BASE = "https://git.ywfl.dev"
+RETRIES = 3
+
+
+def endpoint_kind(path):
+    """Fixed endpoint word for public logs; never a repository or owner name."""
+    tail = path.split("?")[0].rstrip("/").split("/")
+    return next((w for w in ("search", "push_mirrors", "languages", "releases", "pulls", "issues", "commits", "user")
+                 if w in tail[1:2] + tail[4:] + tail[2:3] * (len(tail) == 3)), "other")
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -34,16 +44,24 @@ class API:
             "Authorization": "token " + self.token,
             "User-Agent": "profile-readme-generator", "Accept": "text/plain" if text else "application/json"})
         try:
-            with self.opener.open(req, timeout=60) as response:
-                raw = response.read()
-                return raw.decode("utf-8") if text else json.loads(raw)
+            for attempt in range(RETRIES + 1):
+                try:
+                    with self.opener.open(req, timeout=60) as response:
+                        raw = response.read()
+                    return raw.decode("utf-8") if text else json.loads(raw)
+                except (OSError, http.client.HTTPException) as exc:
+                    # Client errors are final; 429, 5xx and network trouble may pass.
+                    final = isinstance(exc, urllib.error.HTTPError) and exc.code != 429 and exc.code < 500
+                    if final or attempt == RETRIES:
+                        raise
+                    time.sleep(2 ** attempt * 2)
         except urllib.error.HTTPError as exc:
             if diff and exc.code in (404, 422):
                 return None
-            if optional and exc.code == 403:
-                return []            # the token has no scope for this endpoint
+            if optional and exc.code in (403, 404):
+                return []            # no token scope, or the section is switched off
             status = "authentication/access failed" if exc.code in (401, 403) else "API request failed"
-            raise SystemExit("Gitea " + status + "; combined statistics were not written") from None
+            raise SystemExit(f"Gitea {status} (HTTP {exc.code}, {endpoint_kind(path)}); combined statistics were not written") from None
         except Exception:
             raise SystemExit("Gitea API response unavailable or invalid; combined statistics were not written") from None
 

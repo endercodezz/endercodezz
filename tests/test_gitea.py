@@ -236,6 +236,29 @@ class GiteaTest(unittest.TestCase):
 
 
 class ApiTest(unittest.TestCase):
+    def setUp(self):
+        patch = mock.patch.object(s.time, "sleep")
+        self.sleep = patch.start()
+        self.addCleanup(patch.stop)
+
+    def test_temporary_failures_are_retried_and_final_error_names_no_repository(self):
+        api = s.API("x")
+        api.opener = mock.Mock()
+        ok = mock.MagicMock()
+        ok.__enter__.return_value.read.return_value = b"[1]"
+        busy = urllib.error.HTTPError("u", 502, "", {}, None)
+        api.opener.open.side_effect = [busy, TimeoutError(), ok]
+        self.assertEqual(api.get("/repos/hidden-owner/hidden-name/pulls?page=1"), [1])
+        api.opener.open.side_effect = busy
+        with self.assertRaisesRegex(SystemExit, r"HTTP 502, pulls") as caught:
+            api.get("/repos/hidden-owner/hidden-name/pulls?page=1")
+        self.assertNotIn("hidden", str(caught.exception))
+        api.opener.open.reset_mock()
+        api.opener.open.side_effect = urllib.error.HTTPError("u", 401, "", {}, None)
+        with self.assertRaises(SystemExit):
+            api.get("/user")
+        self.assertEqual(api.opener.open.call_count, 1)
+
     def test_only_optional_endpoints_tolerate_a_missing_scope(self):
         api = s.API("x")
         api.opener = mock.Mock()
