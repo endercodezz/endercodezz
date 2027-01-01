@@ -1192,25 +1192,50 @@ MERGED_Q = """
 query($q: String!, $after: String) {
   search(query: $q, type: ISSUE, first: 100, after: $after) {
     pageInfo { hasNextPage endCursor }
-    nodes { ... on PullRequest { repository { nameWithOwner isPrivate viewerPermission } } }
+    nodes { ... on PullRequest { repository { nameWithOwner isPrivate viewerPermission description } } }
   }
 }
 """
 
 
-def merged_pr_counts() -> Counter:
-    """My merged PRs in other people's repositories. Private ones share a single
-    "private" bucket and are never named; repositories I administer are mine."""
-    counts, after = Counter(), None
+def merged_pr_counts() -> tuple[Counter, dict[str, str]]:
+    """My merged PRs in other people's repositories, and the description of each
+    public one by name. Private ones share a single "private" bucket and are never
+    named; repositories I administer are mine."""
+    counts, public, after = Counter(), {}, None
     while True:
         page = gql(MERGED_Q, private=True, q=f"is:pr is:merged author:{USER} -user:{USER}", after=after)["search"]
         for node in page["nodes"]:
             repo = (node or {}).get("repository")
             if repo and repo["viewerPermission"] != "ADMIN":
                 counts["private" if repo["isPrivate"] else repo["nameWithOwner"].lower()] += 1
+                if not repo["isPrivate"]:
+                    public[repo["nameWithOwner"]] = repo.get("description") or ""
         if not page["pageInfo"]["hasNextPage"]:
-            return counts
+            return counts, public
         after = page["pageInfo"]["endCursor"]
+
+
+def plain_cell(description: str, limit: int = 110) -> str:
+    """Someone else's repository description as inert text for a Markdown table cell."""
+    words = " ".join(re.sub(r"(?:https?://|www\.)\S+", "", description).split())
+    if len(words) > limit:
+        words = words[:limit].rsplit(" ", 1)[0].rstrip(" ,.;:") + "…"
+    return re.sub(r"([\\`*_\[\]|~$])", r"\\\1", escape(words, quote=False))
+
+
+def add_contributions(readme: str, public: dict[str, str]) -> str:
+    """Add a row above the private total for every repository that has none yet.
+    Existing rows are never touched, so their texts can be edited by hand; a
+    repository listed in `hidden_contributions` stays out."""
+    known = {m[2].lower() for m in MERGED_COUNT.finditer(readme)}
+    known |= {name.lower() for name in CONFIG.get("hidden_contributions", [])}
+    rows = "".join(
+        f"| [**{name}**](https://github.com/{name}) | {plain_cell(text)} | "
+        f"[<!-- merged:{name} -->0<!-- merged:end -->](https://github.com/{name}/pulls"
+        f"?q=is%3Apr+is%3Amerged+author%3A{USER}) |\n"
+        for name, text in sorted(public.items(), key=lambda item: item[0].lower()) if name.lower() not in known)
+    return re.sub(r"^(?=\|[^\n]*<!-- merged:private -->)", lambda _: rows, readme, count=1, flags=re.M)
 
 
 def update_merged_counts(readme: str, counts) -> str:
@@ -1399,7 +1424,9 @@ def main():
     generated_at = dt.datetime.now(dt.timezone.utc)
 
     readme = ROOT / "README.md"
-    src = readme.read_text("utf-8")
+    merged, public = merged_pr_counts()
+    # New rows hold only public GitHub data, so they join the text the leak check compares against.
+    src = add_contributions(readme.read_text("utf-8"), public)
     public_readme = src
     block = numbers_block(act, langs, rhythm, ship, data.get("providers"))
     src, n = re.subn(r"(<!-- numbers:start -->\n).*?(<!-- numbers:end -->)",
@@ -1407,7 +1434,6 @@ def main():
     if n != 1:
         sys.exit("README is missing the <!-- numbers:start/end --> markers")
 
-    merged = merged_pr_counts()
     if merged["private"]:            # unreadable GitHub part: keep the last full number
         merged["private"] += data["gitea_merged_foreign"]
     src = update_merged_counts(src, merged)

@@ -1,5 +1,7 @@
 {
   "_comment": "Hand-written copy for the project cards. Every number shown on the cards is fetched live; only these texts are static. Facts are taken from each project's own README.",
+  "_hidden_contributions": "Repositories with my merged PRs get a README row by themselves. Names listed here (owner/repo) do not.",
+  "hidden_contributions": [],
   "featured": [
     {
       "repo": "P3P3DS",

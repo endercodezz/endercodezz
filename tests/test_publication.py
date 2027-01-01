@@ -31,13 +31,40 @@ class MergedCountsTest(unittest.TestCase):
         pages = [page([("Foo/Bar", False, "READ"), ("x/hidden", True, "WRITE")], "c"),
                  page([("Foo/Bar", False, "READ"), ("org/mine", False, "ADMIN"), ("org/secret", True, "ADMIN")], None)]
         with mock.patch.object(g, "gql", side_effect=pages):
-            self.assertEqual(dict(g.merged_pr_counts()), {"foo/bar": 2, "private": 1})
+            counts, public = g.merged_pr_counts()
+        self.assertEqual(dict(counts), {"foo/bar": 2, "private": 1})
+        self.assertEqual(public, {"Foo/Bar": ""})
 
     def test_only_digits_change_and_missing_repositories_keep_their_number(self):
         after = g.update_merged_counts(self.ROW, {"foo/bar": 13})
         self.assertEqual(after, self.ROW.replace("-->2<", "-->13<"))
         self.assertEqual(g.static_readme(after), g.static_readme(self.ROW))
         self.assertNotEqual(g.static_readme(after.replace("13", "name")), g.static_readme(self.ROW))
+
+
+class NewContributionsTest(unittest.TestCase):
+    TABLE = ("| [**Foo/Bar**](x) | My own words | [<!-- merged:Foo/Bar -->2<!-- merged:end -->](x) |\n"
+             "| Private repositories | | <!-- merged:private -->5<!-- merged:end --> |\n\nafter\n")
+
+    def test_new_repository_gets_a_row_once_and_then_its_count(self):
+        public = {"foo/bar": "theirs", "New/Repo": "A tool"}
+        after = g.add_contributions(self.TABLE, public)
+        lines = after.splitlines()
+        self.assertEqual(lines[0], self.TABLE.splitlines()[0])
+        self.assertTrue(lines[1].startswith("| [**New/Repo**](https://github.com/New/Repo) | A tool | "))
+        self.assertIn("Private repositories", lines[2])
+        self.assertEqual(g.add_contributions(after, public), after)
+        self.assertIn("merged:New/Repo -->3<", g.update_merged_counts(after, {"new/repo": 3}))
+
+    def test_hidden_repository_and_readme_without_the_table_stay_as_they_are(self):
+        with mock.patch.dict(g.CONFIG, {"hidden_contributions": ["new/repo"]}):
+            self.assertEqual(g.add_contributions(self.TABLE, {"New/Repo": ""}), self.TABLE)
+        self.assertEqual(g.add_contributions("text\n", {"New/Repo": ""}), "text\n")
+
+    def test_foreign_description_cannot_add_markup(self):
+        cell = g.plain_cell("a | b\n<!-- merged:private --> [x](https://evil.example) <img src=y> **z**")
+        self.assertNotRegex(cell, r"[\n<>]|https?:|(?<!\\)[|*\[\]]")
+        self.assertLessEqual(len(g.plain_cell("word " * 100)), 111)
 
 
 class PublicationTest(unittest.TestCase):
