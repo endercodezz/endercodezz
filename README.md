@@ -29,6 +29,7 @@ I like making software run where it was never meant to: a PSP game on a New 3DS,
 | [**pifagor4ikh/DURKLEYNmusic**](https://github.com/pifagor4ikh/DURKLEYNmusic) | Music bot in Go for Discord voice channels and Telegram | [<!-- merged:pifagor4ikh/DURKLEYNmusic -->30<!-- merged:end -->](https://github.com/pifagor4ikh/DURKLEYNmusic/pulls?q=is%3Apr+is%3Amerged+author%3Aendercodezz) |
 | [**pifagor4ikh/CLAUDE-BRAINROT**](https://github.com/pifagor4ikh/CLAUDE-BRAINROT) | Brainrot videos beside the chat while Claude Code or Codex works | [<!-- merged:pifagor4ikh/CLAUDE-BRAINROT -->5<!-- merged:end -->](https://github.com/pifagor4ikh/CLAUDE-BRAINROT/pulls?q=is%3Apr+is%3Amerged+author%3Aendercodezz) |
 | [**timrogoz5-afk/umc22-pulse**](https://github.com/timrogoz5-afk/umc22-pulse) | Unofficial ASIO driver for the Behringer UMC22 on Windows | [<!-- merged:timrogoz5-afk/umc22-pulse -->1<!-- merged:end -->](https://github.com/timrogoz5-afk/umc22-pulse/pulls?q=is%3Apr+is%3Amerged+author%3Aendercodezz) |
+| [**NikGob/claude-plugins**](https://github.com/NikGob/claude-plugins) | Claude Code plugin that shows prompt cache hits and a countdown above the prompt | [<!-- merged:NikGob/claude-plugins -->1<!-- merged:end -->](https://github.com/NikGob/claude-plugins/pulls?q=is%3Apr+is%3Amerged+author%3Aendercodezz) |
 | Private repositories | | <!-- merged:private -->26<!-- merged:end --> |
 
 ## By the numbers
